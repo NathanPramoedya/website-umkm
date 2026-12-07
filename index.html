@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kopi Saji - Teman Nyantai & Nongkrong</title>
     <link rel="icon" href="favicon.ico" sizes="any" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -68,56 +70,61 @@
                 <p>Empat racikan andalan yang paling sering dipesan pelanggan setia kami.</p>
             </div>
 
-            <div class="product-grid product-grid--two">
-                <figure class="product-card">
-                    <img src="assets/images/kopi_signature.webp" alt="Kopi Saji Signature disajikan dalam gelas"
-                        width="640" height="360" loading="lazy" class="product-img">
-                    <figcaption>
-                        <div class="product-header">
-                            <h3>Kopi Saji Signature</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <article class="card card-brand h-100">
+                    <img src="assets/images/kopi_signature.webp" class="card-img-top" alt="Kopi Saji Signature disajikan dalam gelas" width="640" height="360" loading="lazy">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <div class="d-flex justify-content-between align-items-baseline gap-2">
+                            <h3 class="h5 card-title mb-0">Kopi Saji Signature</h3>
                             <span class="price">Rp20k</span>
                         </div>
-                        <p>Blend robusta-arabika khas Batang dengan hint cokelat & karamel.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="product-card">
-                    <img src="assets/images/cold_brew_aren.webp" alt="Cold Brew Aren dengan es dalam gelas"
-                        width="640" height="360" loading="lazy" class="product-img">
-                    <figcaption>
-                        <div class="product-header">
-                            <h3>Cold Brew Aren</h3>
+                        <p class="card-text mb-0">Blend robusta-arabika khas Batang dengan hint cokelat &amp; karamel.</p>
+                        <a class="btn btn-outline-secondary btn-sm align-self-start mt-auto" href="produk.html">Lihat detail<span class="visually-hidden"> Kopi Saji Signature</span></a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6">
+                <article class="card card-brand h-100">
+                    <img src="assets/images/cold_brew_aren.webp" class="card-img-top" alt="Cold Brew Aren dengan es dalam gelas" width="640" height="360" loading="lazy">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <div class="d-flex justify-content-between align-items-baseline gap-2">
+                            <h3 class="h5 card-title mb-0">Cold Brew Aren</h3>
                             <span class="price">Rp20k</span>
                         </div>
-                        <p>Diseduh dingin 12 jam, dipadukan manis alami gula aren lokal.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="product-card">
-                    <img src="assets/images/peach_coffee.webp" alt="Americano Peach dengan potongan buah peach"
-                        width="640" height="360" loading="lazy" class="product-img">
-                    <figcaption>
-                        <div class="product-header">
-                            <h3>Americano Peach</h3>
+                        <p class="card-text mb-0">Diseduh dingin 12 jam, dipadukan manis alami gula aren lokal.</p>
+                        <a class="btn btn-outline-secondary btn-sm align-self-start mt-auto" href="produk.html">Lihat detail<span class="visually-hidden"> Cold Brew Aren</span></a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6">
+                <article class="card card-brand h-100">
+                    <img src="assets/images/peach_coffee.webp" class="card-img-top" alt="Americano Peach dengan potongan buah peach" width="640" height="360" loading="lazy">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <div class="d-flex justify-content-between align-items-baseline gap-2">
+                            <h3 class="h5 card-title mb-0">Americano Peach</h3>
                             <span class="price">Rp22k</span>
                         </div>
-                        <p>Double shot espresso dengan sentuhan manis-segar buah peach.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="product-card">
-                    <img src="assets/images/es_kopi_kelapa.webp"
-                        alt="Es Kopi Kelapa Muda dengan serutan kelapa di atasnya" width="640" height="360" loading="lazy" class="product-img">
-                    <figcaption>
-                        <span class="new-badge">Menu Baru</span>
-                        <div class="product-header">
-                            <h3>Es Kopi Kelapa Muda</h3>
+                        <p class="card-text mb-0">Double shot espresso dengan sentuhan manis-segar buah peach.</p>
+                        <a class="btn btn-outline-secondary btn-sm align-self-start mt-auto" href="produk.html">Lihat detail<span class="visually-hidden"> Americano Peach</span></a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6">
+                <article class="card card-brand h-100">
+                    <img src="assets/images/es_kopi_kelapa.webp" class="card-img-top" alt="Es Kopi Kelapa Muda dengan serutan kelapa di atasnya" width="640" height="360" loading="lazy">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <span class="badge text-bg-warning align-self-start">Menu Baru</span>
+                        <div class="d-flex justify-content-between align-items-baseline gap-2">
+                            <h3 class="h5 card-title mb-0">Es Kopi Kelapa Muda</h3>
                             <span class="price">Rp23k</span>
                         </div>
-                        <p>Espresso bertemu santan kelapa muda asli dan es batu, ringan dan segar.</p>
-                    </figcaption>
-                </figure>
+                        <p class="card-text mb-0">Espresso bertemu santan kelapa muda asli dan es batu, ringan dan segar.</p>
+                        <a class="btn btn-outline-secondary btn-sm align-self-start mt-auto" href="produk.html">Lihat detail<span class="visually-hidden"> Es Kopi Kelapa Muda</span></a>
+                    </div>
+                </article>
             </div>
+        </div>
         </section>
 
         <aside class="aside-note" aria-labelledby="aside-title">

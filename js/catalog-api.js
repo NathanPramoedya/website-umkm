@@ -32,11 +32,17 @@ function setStatus(state, message) {
   catalogStatus.textContent = message;
 }
 
+// Empty state dibungkus col-12 agar tidak keluar dari gutter negatif .row
 function createEmptyState(message) {
+  const col = document.createElement("div");
+  col.className = "col-12";
+
   const empty = document.createElement("p");
   empty.classList.add("empty-state");
   empty.textContent = message;
-  return empty;
+
+  col.append(empty);
+  return col;
 }
 
 function validateProducts(data) {
@@ -61,41 +67,56 @@ function validateProducts(data) {
   return data;
 }
 
+function createIcon(name) {
+  const icon = document.createElement("i");
+  icon.className = `bi bi-${name}`;
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
+}
+
+// Kolom grid Bootstrap membungkus <article class="card"> agar semantik tetap terjaga.
 function createProductCard(product) {
+  const col = document.createElement("div");
+  col.className = "col-12 col-md-6 col-lg-4";
+
   const card = document.createElement("article");
-  card.classList.add("product-card");
+  card.className = "card card-brand h-100";
   card.dataset.id = product.id;
+
+  const body = document.createElement("div");
+  body.className = "card-body d-flex flex-column gap-2";
 
   if (product.featured) {
     const badge = document.createElement("span");
-    badge.classList.add("product-badge");
+    badge.className = "badge text-bg-warning align-self-start";
     badge.textContent = "Unggulan";
-    card.append(badge);
+    body.append(badge);
   }
 
   const title = document.createElement("h3");
+  title.className = "h5 card-title mb-0";
   title.textContent = product.name;
 
   const category = document.createElement("p");
-  category.classList.add("category-note");
-  category.textContent = `${product.category} · ${product.description ?? ""}`;
+  category.className = "card-text category-note mb-0";
+  category.textContent = `${product.category} · ${product.description ?? ""}`.trim();
 
   const finalPrice = getFinalPrice(product.price, product.discountPercent);
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.className = "price mb-0";
   price.textContent = formatRupiah(finalPrice);
 
   const priceParts = [price];
   if (finalPrice < product.price) {
     const priceOld = document.createElement("p");
-    priceOld.classList.add("price-old");
+    priceOld.className = "price-old mb-0";
 
     const strike = document.createElement("s");
     strike.textContent = formatRupiah(product.price);
 
     const tag = document.createElement("span");
-    tag.classList.add("discount-tag");
+    tag.className = "discount-tag";
     tag.textContent = `-${product.discountPercent}%`;
 
     priceOld.append(strike, " ", tag);
@@ -104,15 +125,32 @@ function createProductCard(product) {
 
   const stockInfo = getStockStatus(product.stock);
   const stock = document.createElement("span");
-  stock.classList.add("stock-badge", stockInfo.className);
+  stock.className = `stock-badge ${stockInfo.className}`;
   stock.textContent = `${stockInfo.label} (${product.stock})`;
 
-  card.append(title, category, ...priceParts, stock);
-  return card;
+  const actions = document.createElement("div");
+  actions.className = "card-actions mt-auto pt-2 d-flex flex-wrap gap-2";
+
+  const askLink = document.createElement("a");
+  askLink.className = "btn btn-primary btn-sm";
+  askLink.href = "kontak.html";
+  askLink.append(createIcon("chat-dots"), " Tanya produk");
+  askLink.firstChild.classList.add("me-1");
+
+  const priceLink = document.createElement("a");
+  priceLink.className = "btn btn-outline-secondary btn-sm";
+  priceLink.href = "#harga-title";
+  priceLink.append(createIcon("table"), " Tabel Dine In");
+  priceLink.firstChild.classList.add("me-1");
+
+  actions.append(askLink, priceLink);
+  body.append(title, category, ...priceParts, stock, actions);
+  card.append(body);
+  col.append(card);
+  return col;
 }
 
 function updateFeaturedSummary(items) {
-  if (!produkUnggulan) return;
   const featuredNames = items
     .filter((item) => item.featured)
     .map((item) => item.name);
@@ -200,10 +238,18 @@ async function loadProducts() {
     produkGrid.replaceChildren();
     produkRingkasan.textContent = "Data produk gagal dimuat.";
     produkUnggulan.textContent = "-";
-    setStatus("error", `Gagal memuat produk: ${error.message}`);
+    // TypeError dari fetch biasanya berarti halaman dibuka lewat file:// atau jaringan terputus.
+    const detail = error instanceof TypeError
+      ? "tidak dapat mengambil data/products.json. Jalankan lewat server lokal (mis. Live Server) dan periksa koneksi."
+      : error.message;
+    setStatus("error", `Gagal memuat produk: ${detail}`);
   } finally {
     produkGrid.setAttribute("aria-busy", "false");
   }
 }
 
-loadProducts();
+if (catalogStatus && produkGrid && produkRingkasan && produkUnggulan) {
+  loadProducts();
+} else {
+  console.warn("Elemen katalog tidak ditemukan; catalog-api.js tidak dijalankan.");
+}

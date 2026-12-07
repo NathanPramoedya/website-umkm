@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Kopi Saji - Website UMKM</title>
     <link rel="icon" href="favicon.ico" sizes="any" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
-    <script type="module" src="js/catalog-api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -31,21 +33,25 @@
         </nav>
     </header>
 
-    <main id="konten" class="page" tabindex="-1">
-        <section class="hero" aria-labelledby="produk-hero-title">
-            <div class="hero-content">
-                <p class="eyebrow">Batang Coffee Heritage</p>
-                <h1 id="produk-hero-title">Produk Kopi Saji</h1>
-                <p>Ada dua pilihan paket: <strong>Dine In</strong> untuk dinikmati langsung di kedai, dan <strong>Seduh
-                        dimanapun</strong> untuk kamu bawa pulang.</p>
+    <main id="konten" class="page container" tabindex="-1">
+        <section class="hero hero--bs" aria-labelledby="produk-hero-title">
+            <div class="row align-items-center g-4">
+                <div class="hero-content col-md-7">
+                    <p class="eyebrow">Batang Coffee Heritage</p>
+                    <h1 id="produk-hero-title">Produk Kopi Saji</h1>
+                    <p>Ada dua pilihan paket: <strong>Dine In</strong> untuk dinikmati langsung di kedai, dan <strong>Seduh
+                            dimanapun</strong> untuk kamu bawa pulang.</p>
+                </div>
+                <div class="col-md-5">
+                    <img class="hero-image" src="assets/images/biji_kopi_saji.webp" width="640" height="360"
+                        fetchpriority="high" alt="Pilihan biji kopi Saji" />
+                </div>
             </div>
-            <img class="hero-image" src="assets/images/biji_kopi_saji.webp" width="640" height="360"
-                fetchpriority="high" alt="Pilihan biji kopi Saji" />
         </section>
 
-        <section class="section" aria-labelledby="dinein-title">
+        <section class="section" aria-labelledby="harga-title">
             <div class="section-head">
-                <h2 id="dinein-title">Produk Dine In</h2>
+                <h2 id="harga-title">Produk Dine In</h2>
                 <p>Disajikan langsung di kedai, siap minum di tempat.</p>
             </div>
 
@@ -85,9 +91,9 @@
             </div>
         </section>
 
-        <section class="section" aria-labelledby="produk-title">
+        <section class="section" aria-labelledby="produk-kemasan-title">
             <div class="section-head">
-                <h2 id="produk-title">Produk Kemasan</h2>
+                <h2 id="produk-kemasan-title">Produk Kemasan</h2>
                 <p id="catalog-status" class="catalog-status produk-status" role="status" aria-live="polite">Produk belum dimuat.</p>
                 <p id="produk-ringkasan">Menunggu data produk.</p>
                 <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
@@ -100,13 +106,62 @@
                 <button type="button" class="filter-button" data-filter="Makanan" aria-pressed="false">Makanan</button>
             </div>
 
-            <div id="produk-dinamis" class="product-grid js-product-grid"></div>
+            <div id="produk-dinamis" class="js-product-grid row g-4"></div>
+        </section>
+
+        <section class="section" aria-labelledby="faq-title">
+            <h2 id="faq-title">FAQ Produk</h2>
+            <div class="accordion" id="faqProduk">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq-pesan" aria-expanded="true" aria-controls="faq-pesan">
+                            Bagaimana cara memesan produk kemasan Kopi Saji?
+                        </button>
+                    </h3>
+                    <div id="faq-pesan" class="accordion-collapse collapse show" data-bs-parent="#faqProduk">
+                        <div class="accordion-body">
+                            Pesanan dapat dikirim melalui halaman <a href="kontak.html">Kontak</a> atau WhatsApp resmi Kopi Saji. Admin akan mengonfirmasi stok, detail paket, dan pengiriman.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq-stok" aria-expanded="false" aria-controls="faq-stok">
+                            Apa arti status stok "Tersedia", "Stok terbatas", dan "Habis"?
+                        </button>
+                    </h3>
+                    <div id="faq-stok" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+                        <div class="accordion-body">
+                            <strong>Tersedia</strong> berarti stok siap kirim, <strong>Stok terbatas</strong> menandakan sisa 1–5 unit, dan <strong>Habis</strong> berarti batch saat ini sedang kosong.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq-bundling" aria-expanded="false" aria-controls="faq-bundling">
+                            Apakah paket bundling cocok untuk kebutuhan kantor atau oleh-oleh?
+                        </button>
+                    </h3>
+                    <div id="faq-bundling" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+                        <div class="accordion-body">
+                            Ya, paket bundling seperti <em>Paket Kantor Mingguan</em> dan <em>Paket Tester Pelanggan Baru</em> dirancang praktis untuk diseduh di kantor maupun dibagikan.
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer class="site-footer">
         <p>&copy; 2026 Kopi Saji. Data pada halaman ini bersifat dummy.</p>
     </footer>
+
+    <script type="module" src="js/catalog-api.js"></script>
 </body>
 
 </html>

@@ -137,8 +137,6 @@ a:hover {
     border-bottom: 0;
 }
 
-/* Aturan global p { max-width: 68ch } membuat teks footer rata tengah di dalam
-   kotak sempit yang menempel ke kiri; margin auto memusatkan kotaknya. */
 .site-footer p {
     margin-inline: auto;
 }
@@ -274,7 +272,6 @@ button.button-secondary:hover {
     background: var(--color-surface);
 }
 
-.product-card,
 .media-card,
 .form-card,
 .side-card,
@@ -294,6 +291,11 @@ button.button-secondary:hover {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
+    padding: var(--space-card);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
 .product-card h3,
@@ -318,10 +320,6 @@ button.button-secondary:hover {
     gap: var(--space-2);
     align-items: baseline;
     justify-content: space-between;
-}
-
-article.product-card {
-    padding-top: var(--space-5);
 }
 
 .product-badge {
@@ -366,6 +364,10 @@ article.product-card {
 
 .hero .eyebrow {
     color: var(--color-highlight);
+}
+
+.hero .bg-light p {
+    max-width: none;
 }
 
 .hero-content {
@@ -756,12 +758,6 @@ input[type="checkbox"] {
     }
 }
 
-.js-product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: var(--space-4);
-}
-
 .stock-badge {
     display: inline-flex;
     margin-block-start: var(--space-2);
@@ -976,4 +972,135 @@ button[hidden] {
     font-weight: 700;
     background: var(--color-highlight-strong);
     color: var(--color-primary-strong);
+}
+
+/* ===== P14: penyelarasan Bootstrap & identitas brand Kopi Saji ===== */
+.btn-primary {
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-bg: var(--color-primary-strong);
+    --bs-btn-hover-border-color: var(--color-primary-strong);
+    --bs-btn-active-bg: var(--bg-interactive-strong);
+    --bs-btn-active-border-color: var(--bg-interactive-strong);
+    --bs-btn-color: var(--color-surface);
+    --bs-btn-hover-color: var(--color-surface);
+    --bs-btn-active-color: var(--color-surface);
+}
+
+/* ===== P14 (lanjutan): token Bootstrap, perbaikan konflik, aksesibilitas ===== */
+/* Selaraskan variabel Bootstrap dengan token brand Kopi Saji */
+:root {
+    --bs-primary-rgb: 111, 59, 31;
+    --bs-warning-rgb: 253, 230, 138;
+    --bs-border-color: var(--color-border);
+}
+
+/* Reboot Bootstrap mengubah bobot heading, posisi caption, dan legend: kembalikan */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+caption {
+    padding: 0;
+    caption-side: top;
+}
+
+legend {
+    float: none;
+    width: auto;
+    padding: 0;
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+legend + * {
+    clear: none;
+}
+
+/* Konflik 1: .container (max-width + padding) vs .page (width: min(...)) */
+.page.container {
+    width: min(100% - 2rem, 60rem);
+    max-width: none;
+    padding-inline: 0;
+}
+
+/* Konflik 2: .hero (display: grid) vs .row (display: flex) */
+.hero--bs {
+    display: block;
+}
+
+/* Tombol Bootstrap: ukuran sentuh sama dengan token --tap-size */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-size);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--color-primary-strong);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-color: var(--color-primary-strong);
+    --bs-btn-hover-bg: var(--color-highlight);
+    --bs-btn-hover-border-color: var(--color-primary);
+    --bs-btn-active-color: var(--color-primary-strong);
+    --bs-btn-active-bg: var(--color-highlight-strong);
+    --bs-btn-active-border-color: var(--color-primary);
+}
+
+/* Konflik 3: Bootstrap memakai outline: 0 pada :focus-visible; pulihkan fokus terlihat */
+.btn:focus-visible,
+.accordion-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.accordion-button:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Kartu Bootstrap bernuansa brand (tanpa class .product-card agar padding tidak ganda) */
+.card-brand {
+    --bs-card-bg: var(--color-surface);
+    --bs-card-border-color: var(--color-border);
+    --bs-card-border-radius: var(--radius-md);
+    --bs-card-inner-border-radius: calc(var(--radius-md) - 1px);
+    box-shadow: var(--shadow-card);
+}
+
+.card-brand .card-text {
+    max-width: none;
+}
+
+/* Accordion FAQ */
+.accordion {
+    --bs-accordion-bg: var(--color-surface);
+    --bs-accordion-color: var(--color-text);
+    --bs-accordion-border-color: var(--color-border);
+    --bs-accordion-border-radius: var(--radius-md);
+    --bs-accordion-inner-border-radius: calc(var(--radius-md) - 1px);
+    --bs-accordion-btn-color: var(--color-text);
+    --bs-accordion-active-color: var(--color-primary-strong);
+    --bs-accordion-active-bg: var(--color-highlight);
+    --bs-accordion-btn-focus-box-shadow: none;
+    box-shadow: var(--shadow-card);
+}
+
+.accordion-button {
+    min-height: var(--tap-size);
+    font-weight: 700;
+}
+
+/* button:hover (0,1,1) milik style.css mengalahkan .accordion-button (0,1,0): samakan */
+.accordion-button:hover {
+    color: var(--color-primary-strong);
+    background: var(--color-highlight);
+}
+
+.accordion-body p,
+.accordion-body {
+    max-width: 68ch;
 }
